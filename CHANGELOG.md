@@ -1,5 +1,35 @@
 # In2publish Core Change Log
 
+14.2.0
+- [META] Set the EM conf version number to 14.2.0
+- [DOCS] Update Changelog.md
+- [META] Set the branch alias to 14.2.x-dev
+- [BUGFIX] Load backendGlobal.js only for logged-in backend users
+- [CODESTYLE] Resolve PHPMD violations
+- [CODESTYLE] Apply php-cs-fixer and phpcs fixes
+- [BUGFIX] Keep the record uid in previews without useDefaultLanguageRecord
+- [TEST] Expect the file UID sequence warning only in the Publisher Tools tests
+- [TEST] Wait for the folder document after selecting a folder in the tree
+- [TASK] Replace with() on test stubs for PHPUnit 13
+- [TASK] Run the test environment on PHP 8.5
+- [TASK] Allow PHP 8.5
+- [BUGFIX] Prevent further warnings and TypeErrors for missing values
+- [BUGFIX] Use the core default of TCEMAIN.preview useDefaultLanguageRecord
+- [BUGFIX] Prevent a null array offset for files missing on both sides
+- [BUGFIX] Log publishing events without an authenticated backend user
+- [BUGFIX] Prevent warnings and TypeErrors for missing values
+- [BUGFIX] Use foreign properties when resolving foreign relations
+- [BUGFIX] Prevent null array offsets deprecated in PHP 8.5
+- [TASK] Remove reflection calls deprecated in PHP 8.5
+- Merge branch 'feature/78618_file_uid_check'
+- [TASK] remove PublisherTestWarning in PublishOverview and PublishFiles module
+- [TEST] add Unit and Playwright tests for excess files on foreign check (FileUidSequnceTest)
+- [TASK] add Publisher Test ensuring that there are no excess files on foreign
+- [BUGFIX] Prevent form submit by early click on info button
+- [BUGFIX] Inject ConfigContainer instead of using GeneralUtility::makeInstance
+- [TEST][TASK] add playwright test and database dumps for deletion of language parent
+- [TEST][REFACTOR] move helper method selectInFileStorageTree to shared fixtures
+
 14.1.0
 - [META] Set the EM conf version number to 14.1.0
 - [DOCS] Update Changelog.md
