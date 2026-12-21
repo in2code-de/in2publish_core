@@ -85,17 +85,25 @@ class TestCommand extends Command
         $this->environmentService->setTestResult($success, $warnings);
 
         if (true !== $success) {
-            foreach ($testingResults as $testingResult) {
-                if ($testingResult->getSeverity() === TestResult::ERROR) {
-                    $errOutput->writeln($testingResult->getTranslatedLabel() . PHP_EOL);
-                    $errOutput->writeln($testingResult->getTranslatedMessages() . PHP_EOL);
-                }
-            }
+            $this->writeErrors($testingResults, $errOutput);
             return static::EXIT_TESTS_FAILED;
         }
 
         $message = $warnings ? 'All tests passed with warnings' : 'All tests passed';
         $output->writeln($message, OutputInterface::VERBOSITY_VERBOSE);
         return Command::SUCCESS;
+    }
+
+    /**
+     * @param array<TestResult> $testingResults
+     */
+    protected function writeErrors(array $testingResults, OutputInterface $errOutput): void
+    {
+        foreach ($testingResults as $testingResult) {
+            if ($testingResult->getSeverity() === TestResult::ERROR) {
+                $errOutput->writeln($testingResult->getTranslatedLabel() . PHP_EOL);
+                $errOutput->writeln($testingResult->getTranslatedMessages() . PHP_EOL);
+            }
+        }
     }
 }

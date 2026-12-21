@@ -62,6 +62,9 @@ class EnvironmentService implements SingletonInterface
         $this->packageManager = $packageManager;
     }
 
+    /**
+     * @SuppressWarnings(PHPMD.BooleanArgumentFlag) $warnings is stored as test result, it does not switch behavior
+     */
     public function setTestResult(bool $success, bool $warnings = false): void
     {
         $this->registry->set(

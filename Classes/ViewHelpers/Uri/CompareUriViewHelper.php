@@ -63,24 +63,7 @@ class CompareUriViewHelper extends AbstractTagBasedViewHelper
             return '';
         }
 
-        $languageField = $GLOBALS['TCA']['pages']['ctrl']['languageField'] ?? null;
-        $transOrigPointerField = $GLOBALS['TCA']['pages']['ctrl']['transOrigPointerField'] ?? null;
-
-        $language = 0;
-        $route = $identifier;
-        $page = $this->rawRecordService->getRawRecord('pages', $identifier, 'local');
-        if (
-            null !== $page
-            && null !== $languageField
-            && null !== $transOrigPointerField
-            && array_key_exists($languageField, $page)
-            && $page[$languageField] > 0
-        ) {
-            $language = $page[$languageField];
-            if (!empty($page[$transOrigPointerField])) {
-                $route = $page[$transOrigPointerField];
-            }
-        }
+        [$language, $route] = $this->getLanguageAndRoute($identifier);
 
         $site = $this->siteService->getSiteForPidAndStagingLevel($identifier, 'local');
         if (null === $site) {
@@ -103,5 +86,28 @@ class CompareUriViewHelper extends AbstractTagBasedViewHelper
         $this->tag->addAttribute('href', (string)$url);
         $this->tag->addAttribute('target', '_blank');
         return $this->tag->render();
+    }
+
+    protected function getLanguageAndRoute(int $identifier): array
+    {
+        $languageField = $GLOBALS['TCA']['pages']['ctrl']['languageField'] ?? null;
+        $transOrigPointerField = $GLOBALS['TCA']['pages']['ctrl']['transOrigPointerField'] ?? null;
+
+        $language = 0;
+        $route = $identifier;
+        $page = $this->rawRecordService->getRawRecord('pages', $identifier, 'local');
+        if (
+            null !== $page
+            && null !== $languageField
+            && null !== $transOrigPointerField
+            && array_key_exists($languageField, $page)
+            && $page[$languageField] > 0
+        ) {
+            $language = $page[$languageField];
+            if (!empty($page[$transOrigPointerField])) {
+                $route = $page[$transOrigPointerField];
+            }
+        }
+        return [$language, $route];
     }
 }

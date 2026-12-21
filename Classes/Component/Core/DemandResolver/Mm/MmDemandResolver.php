@@ -40,27 +40,32 @@ class MmDemandResolver implements DemandResolver
                     }
                     throw $exception;
                 }
-                foreach ($rows as $mmId => $recordInfo) {
-                    $mmRecord = $this->recordIndex->getRecord($mmTable, $mmId);
-                    if (null === $mmRecord) {
-                        $mmRecord = $this->recordFactory->createMmRecord(
-                            $mmTable,
-                            $mmId,
-                            $recordInfo['local'] ?? [],
-                            $recordInfo['foreign'] ?? [],
-                        );
-                        if (null === $mmRecord) {
-                            continue;
-                        }
-                    }
-                    $mapValue = $mmRecord->getProp($field);
-                    if (null === $mapValue) {
-                        continue;
-                    }
-                    foreach ($valueMaps[$mapValue] ?? [] as $parent) {
-                        $parent->addChild($mmRecord);
-                    }
+                $this->addMmRecordsToParents($mmTable, $field, $rows, $valueMaps);
+            }
+        }
+    }
+
+    protected function addMmRecordsToParents(string $mmTable, string $field, array $rows, array $valueMaps): void
+    {
+        foreach ($rows as $mmId => $recordInfo) {
+            $mmRecord = $this->recordIndex->getRecord($mmTable, $mmId);
+            if (null === $mmRecord) {
+                $mmRecord = $this->recordFactory->createMmRecord(
+                    $mmTable,
+                    $mmId,
+                    $recordInfo['local'] ?? [],
+                    $recordInfo['foreign'] ?? [],
+                );
+                if (null === $mmRecord) {
+                    continue;
                 }
+            }
+            $mapValue = $mmRecord->getProp($field);
+            if (null === $mapValue) {
+                continue;
+            }
+            foreach ($valueMaps[$mapValue] ?? [] as $parent) {
+                $parent->addChild($mmRecord);
             }
         }
     }

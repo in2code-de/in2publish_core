@@ -155,6 +155,9 @@ class DefaultFalFinder
         return $recordTree;
     }
 
+    /**
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity) Splitting this method up is tracked in a follow-up ticket
+     */
     public function findFileRecord(?string $combinedIdentifier): RecordTree
     {
         [$storage, $fileIdentifier] = explode(':', $combinedIdentifier);
