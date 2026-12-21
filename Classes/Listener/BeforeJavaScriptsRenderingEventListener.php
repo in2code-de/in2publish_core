@@ -16,8 +16,10 @@ class BeforeJavaScriptsRenderingEventListener
     )]
     public function __invoke(BeforeJavaScriptsRenderingEvent $event): void
     {
-        if (($GLOBALS['TYPO3_REQUEST'] ?? null) instanceof ServerRequestInterface
-            && ApplicationType::fromRequest($GLOBALS['TYPO3_REQUEST'])->isBackend()) {
+        if (
+            ($GLOBALS['TYPO3_REQUEST'] ?? null) instanceof ServerRequestInterface
+            && ApplicationType::fromRequest($GLOBALS['TYPO3_REQUEST'])->isBackend()
+        ) {
             $assetCollector = $event->getAssetCollector();
             $assetCollector->addJavaScript(
                 'in2publish-core-global-backend-functions',

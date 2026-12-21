@@ -7,6 +7,7 @@ namespace In2code\In2publishCore\Component\Core\Record\Model;
 use Closure;
 use In2code\In2publishCore\Component\Core\Reason\Reason;
 use In2code\In2publishCore\Component\Core\Reason\Reasons;
+use In2code\In2publishCore\Component\Core\Record\Factory\RecordFactory;
 use In2code\In2publishCore\Component\Core\RecordCollection;
 
 use function array_keys;
@@ -57,7 +58,7 @@ class Dependency
      * A target which is not selectable at that point therefore holds nothing that could be published:
      * either its row is absent from both databases, or the RecordFactory intentionally discarded it
      * because it is soft deleted identically in both databases.
-     * @see \In2code\In2publishCore\Component\Core\Record\Factory\RecordFactory::shouldIgnoreRecord
+     * @see RecordFactory::shouldIgnoreRecord
      *
      * Such a dependency must never block publishing: the requirement would be met anyway if the record
      * had been kept (a record which is deleted in both databases is S_UNCHANGED and has consistent
